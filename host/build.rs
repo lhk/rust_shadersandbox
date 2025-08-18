@@ -1,9 +1,15 @@
 use spirv_builder::{MetadataPrintout, SpirvBuilder};
 use std::error::Error;
 
+fn build_shader(path_to_crate: &str) -> Result<(), Box<dyn Error>> {
+    let builder = SpirvBuilder::new(path_to_crate, "spirv-unknown-vulkan1.2")
+        .print_metadata(MetadataPrintout::Full);
+
+    let _result = builder.build()?;
+    Ok(())
+}
+
 fn main() -> Result<(), Box<dyn Error>> {
-    SpirvBuilder::new("../shaders", "spirv-unknown-vulkan1.1")
-        .print_metadata(MetadataPrintout::Full)
-        .build()?;
+    build_shader("../shaders")?;
     Ok(())
 }

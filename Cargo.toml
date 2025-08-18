@@ -1,3 +1,13 @@
 [workspace]
-members = ["host", "shaders"]
+members = ["host", "shaders", "shared"]
 resolver = "2"
+
+[workspace.dependencies]
+spirv-builder = { git = "https://github.com/Rust-GPU/rust-gpu", rev = "b320baf49b392b194e14f15bf06ad528c7ae656c", default-features = false }
+spirv-std = { git = "https://github.com/Rust-GPU/rust-gpu", rev = "b320baf49b392b194e14f15bf06ad528c7ae656c" }
+
+[workspace.lints.rust]
+unexpected_cfgs = { level = "allow", check-cfg = [
+    'cfg(target_arch, values("spirv"))'
+] }
+

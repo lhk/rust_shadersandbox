@@ -7,4 +7,8 @@ edition = "2024"
 crate-type = ["dylib"]
 
 [dependencies]
-spirv-std = { version = "0.9", default-features = false }
+spirv-std.workspace = true
+shared = { path = "../shared" }
+
+[lints]
+workspace = true
